@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List App</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class ="container">
+        <div class="To-Do-App">
+            <h2>To-Do Lists <img src="https://cdn-icons-png.flaticon.com/512/4697/4697260.png" alt=""></h2>
+            <div class="row">
+                <input type="text" id="input-box" placeholder="Add your text">
+                <!-- addTask คือ Function ที่สร้างขึ้นมาเองไม่ใช่ built in -->
+                <button onclick="addTask()">Add</button>
+            </div>
+            
+            <!-- unorder List -->
+            <!-- มีเป็น ol (1,2,3) , ul (จุด Bullet points) เวลาสร้าง list ให้เลือกใช้สองตัวนี้ -->
+             <ul id="list-container">
+            <!-- ที่สร้าง li ขึ้นมาเพื่อจะได้ดูตอนตกแต่ง CSS จริงๆไม่ต้องมีก็ตกแต่งได้ -->
+                <!-- <li class="checked">Task 1</li>
+                <li>Task 2</li>
+                <li>Task 3</li> -->
+            </ul>
+        </div>
+
+    </div>
+<!-- ต้องเชื่อม JS files ไว้ที่ท้ายสุดของ Body tag -->
+<!-- เพื่อให้โหลด html ก่อน JS จะได้เจอทุก element เพราะมันโหลดหมดแล้ว-->
+<script src="script.js"></script>
+</body>
+</html>

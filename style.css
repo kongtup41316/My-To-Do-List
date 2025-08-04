@@ -1,0 +1,173 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+.container{
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #cb3434,#6d13a9);
+    padding: 10px;
+}
+
+.To-Do-App{
+    width: 100%;
+    max-width: 540px;
+    background: white;
+    margin: 100px auto 20px;
+    padding: 40px 30px 70px;
+    border-radius: 10px;
+}
+
+.To-Do-App h2{
+    color: rgb(131, 31, 70);
+    display: flex;
+    align-items: center;
+    margin-bottom: 20%;
+}
+
+/* Target only img inside todo + h2 */
+.To-Do-App h2 img{
+    width: 30px;
+    margin-left: 10px;
+}
+
+.row{
+    /* ทำให้สามารถ Adjust item ได้ว่าจะให้เป็น Horizontal or Vertical */
+    display: flex;  
+    
+    /* สร้าง space ให้ item ไว้หน้า,หลัง,แยกกัน Horizontal*/
+    justify-content: space-between;
+
+    /* เหมือน justify-content แต่เป็น Vertical */
+    align-items: center;
+    /* เปลี่ยนสีพื้นหลังเป็นสีเทา */
+    background: #edeef0;
+    /* ทำให้ของมุมมันมนๆ  Round the corner*/
+    border-radius: 30px;
+
+    /* padding พื้นที่ว่างด้านใน border ขอบ margin พื้นที่ว่างด้านนอก  */
+    padding-left: 20px;
+    margin-bottom: 25px;
+}
+
+input{
+    
+    /* flex-grow: 1;: บอกว่าให้ input นี้ ขยายขนาดเพื่อเติมเต็มพื้นที่ว่างที่เหลืออยู่ ใน Flex container ของมัน ถ้ามีพื้นที่เหลือ Input นี้จะขยายตัว
+    flex-shrink: 1;: บอกว่าให้ input นี้ หดขนาดได้ ถ้าพื้นที่ใน Flex container ไม่เพียงพอ
+    flex-basis: 0%; (หรือ 0): บอกว่าขนาดเริ่มต้นของ input นี้ควรเป็น 0% (หรือ 0px) ก่อนที่จะมีการขยายตัวหรือหดตัว */
+    flex: 1;
+    
+    border: none;
+    
+    outline: none;
+    
+    /* background-color	Just changing the background color background Setting multiple background properties at once (color, image, position, etc.) */
+    background: transparent;
+    
+    padding: 10px;
+}
+
+button{
+    border: none; 
+    outline: none;
+
+    /* padding top and bottom 16 left and right 50 */
+    padding: 16px 50px;
+    background: #ff5945;
+
+    /* text color */
+    color: #fff;
+    font-size: 16px; 
+
+    /* เวลาเอาเมาส์ไปวางจะเปลี่ยนเป็นมือ pointer */
+    cursor: pointer;
+    border-radius: 40px;
+}
+
+/* You are not selecting both <ul> and <li> separately. You are selecting 
+Every <li> that is inside a <ul> */
+
+/* You are not styling the <ul> tag itself.
+
+You are only styling
+Every <li> that is inside a <ul> */
+ul li{
+    list-style: none;
+    font-size: 17px;
+
+    /* top, right, bottom, left */
+
+    /* note  */
+/* 1 value: padding: 10px; → all sides = 10px */
+/* 2 values: padding: 10px 20px; → top & bottom = 10px, left & right = 20px */
+/* 3 values: padding: 10px 20px 30px; → top = 10px, left & right = 20px, bottom = 30px */
+/* 4 values: padding: 10px 20px 30px 40px; → top, right, bottom, left (clockwise) */
+
+    padding: 12px 8px 12px 50px;
+    user-select: none;
+    cursor: pointer;
+    
+    /* “Stay in your normal spot, but I might move you a little bit.” */
+    /* We need it so that absolute children know where to position themselves. */
+    /* พึ่งใส่ตอนวาง position absolute ตรง ul li::before */
+
+    /* note */
+    /* It may feel more logical to make the parent absolute and child relative, 
+    but in CSS, the child should be absolute so it can “float freely”, 
+    and the parent should be relative to act as its anchor or reference point. */
+    position: relative;
+}
+
+/* :: คือ pseudo-element */
+/* ::before	Adds content before the element */
+/* ::after	Adds content after the element */
+/* ::first-letter	Targets the first letter of text */
+/* ::first-line	Targets the first line of text */
+/* ::placeholder	Styles placeholder text in input fields */
+
+ul li::before{
+    /* สร้าง content ว่างๆ */
+    /* การใช้ :: ต้องใช้ content: ''; เพื่อให้มันใช้งานได้ */
+    content: '';
+    /* sticks to a parent container — if that container has a position set */
+    /* “Ignore the normal layout. I’ll go exactly where you tell me.” */
+    position: absolute;
+    height: 28px;
+    width: 28px;
+    border-radius: 50%;
+    background-image: url(image/uncheck.png);
+    background-size: cover;
+    background-position: center;
+    /* shifts the pseudo-element(วงกลม) away from li */
+    top: 7px;
+    left: 8px;
+}
+
+ul li.checked{
+    color: #555;
+    text-decoration: line-through;
+}
+
+ul li.checked::before{
+    background-image: url(image/checked2.png)
+}
+
+ul li span{                /* เลื่อนขีดค่าไปขวา */
+    position: absolute;
+    right: 0;
+    top: 5px;
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+    color: #555;
+    line-height: 40px;
+    text-align: center;
+}
+
+ul li span:hover{              /*เวลาเอา mouse ไปจ่อที่ x จะเเป็นสีเทา*/
+    background: #edeef0;
+}
+
